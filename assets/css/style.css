@@ -236,6 +236,7 @@ body.lock{overflow:hidden}
 .footer ul{list-style:none;display:grid;gap:9px}
 .footer a{color:#b9cce6;text-decoration:none}
 .footer a:hover{color:#fff;text-decoration:underline}
+.footer .social{display:flex;flex-wrap:wrap;gap:10px}
 .footer .logo-card{display:inline-block;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:16px}
 .footer .logo-card img{height:56px;width:auto}
 .footer .about{max-width:34ch}
