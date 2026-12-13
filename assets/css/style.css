@@ -142,6 +142,7 @@ a.card:hover .more{color:var(--orange-d)}
 .feat h3{margin:0 0 4px}.feat p{margin:0;color:var(--muted);font-size:.96rem}
 .checks{list-style:none;display:grid;gap:10px}
 .checks li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:12px 16px;border-radius:var(--r-sm)}
+.checks li span{color:var(--navy)}
 .checks .ic{color:var(--teal);margin-top:.28em;font-size:1.05em}
 .checks.cols{grid-template-columns:repeat(2,1fr)}
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none}
