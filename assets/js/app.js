@@ -63,6 +63,29 @@
     rv.forEach(function (el) { io.observe(el); });
   } else { rv.forEach(function (el) { el.classList.add("in"); }); }
 
+  /* ---- sabit WhatsApp düğmesi (masaüstü) ---- */
+  if (K.wa) {
+    var fab = d.createElement("a");
+    fab.className = "wa-fab"; fab.href = "https://wa.me/" + K.wa; fab.target = "_blank"; fab.rel = "noopener";
+    fab.setAttribute("data-wa-open", ""); fab.setAttribute("aria-label", "WhatsApp");
+    fab.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>';
+    d.body.appendChild(fab);
+  }
+
+  /* ---- sayaç animasyonu ---- */
+  var cnt = $$(".count");
+  if (cnt.length && "IntersectionObserver" in w && !(w.matchMedia && w.matchMedia("(prefers-reduced-motion:reduce)").matches)) {
+    var co = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return; co.unobserve(en.target);
+        var el = en.target, to = parseInt(el.getAttribute("data-to"), 10), suf = el.getAttribute("data-suffix") || "", t0 = null;
+        function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) w.requestAnimationFrame(step); }
+        w.requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    cnt.forEach(function (el) { co.observe(el); });
+  }
+
   /* ---- WhatsApp servis formu ---- */
   var S = K.form || {}, M = K.msg || {};
   var dlg = $("#wa-dialog");
