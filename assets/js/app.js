@@ -214,3 +214,43 @@
     $$("[data-cc-open]").forEach(function (b) { b.addEventListener("click", function () { store.del("kk-consent"); cc.classList.add("show"); var f = $("button", cc); if (f) f.focus(); }); });
   }
 })();
+
+/* ---- yeni yıl: üst şerit + kar (10 Ocak 2027'ye kadar) ---- */
+(function () {
+  var now = new Date(); if (now > new Date(2027, 0, 10, 23, 59)) return;
+  try { if (sessionStorage.getItem("kk-ny") === "0") return; } catch (e) {}
+  var L = (document.documentElement.lang || "tr").slice(0, 2);
+  var T = {
+    tr: "🎆 <b>Mutlu Yıllar!</b> Kemer Klima ailesi olarak sağlıklı ve huzurlu bir 2027 dileriz 🎄",
+    en: "🎆 <b>Happy New Year!</b> Kemer Klima wishes you a healthy and peaceful 2027 🎄",
+    ru: "🎆 <b>С Новым годом!</b> Kemer Klima желает вам здоровья и мира в 2027 году 🎄",
+    de: "🎆 <b>Frohes neues Jahr!</b> Kemer Klima wünscht Ihnen ein gesundes und friedliches 2027 🎄"
+  };
+  var bar = document.createElement("div"); bar.className = "ny-bar"; bar.setAttribute("role", "note");
+  bar.innerHTML = '<span class="t">' + (T[L] || T.tr) + '</span><button type="button" aria-label="×">×</button>';
+  document.body.insertBefore(bar, document.body.firstChild);
+  var cv = null, raf = 0;
+  bar.querySelector("button").addEventListener("click", function () {
+    bar.remove(); if (cv) cv.remove(); cancelAnimationFrame(raf);
+    try { sessionStorage.setItem("kk-ny", "0"); } catch (e) {}
+  });
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  cv = document.createElement("canvas"); cv.className = "ny-snow"; cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv);
+  var x = cv.getContext("2d"), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), P = [];
+  function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener("resize", size);
+  var n = W < 700 ? 28 : 55;
+  for (var i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, r: 1.2 + Math.random() * 2.6, v: .4 + Math.random() * 1, p: Math.random() * 6.28 });
+  function tick() {
+    x.clearRect(0, 0, W, H); x.fillStyle = "rgba(255,255,255,.92)"; x.shadowColor = "rgba(10,31,68,.35)"; x.shadowBlur = 3;
+    for (var i = 0; i < P.length; i++) {
+      var s = P[i]; s.y += s.v; s.p += .015; s.x += Math.sin(s.p) * .5;
+      if (s.y > H + 5) { s.y = -5; s.x = Math.random() * W; }
+      x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) cancelAnimationFrame(raf); else if (cv.isConnected) raf = requestAnimationFrame(tick); });
+  raf = requestAnimationFrame(tick);
+})();
