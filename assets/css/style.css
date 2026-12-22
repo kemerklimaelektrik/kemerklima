@@ -316,3 +316,17 @@ a.card:hover .bubble,.feat:hover .bubble{transform:translateY(-3px) rotate(-6deg
 .area-grid a .ic,.chips a .ic{transition:transform .2s}
 .area-grid a:hover .ic,.chips a:hover .ic{transform:scale(1.25)}
 @media (max-width:960px){.wa-fab{display:none}}
+
+/* ---- yeni yıl şeridi + kar ---- */
+.ny-bar{position:relative;z-index:80;background:linear-gradient(90deg,#0a1f44,#16408a 50%,#0a1f44);color:#fff;text-align:center;font-weight:700;font-size:.95rem;padding:9px 44px 9px 14px;overflow:hidden}
+.ny-bar span.t{display:inline-block;animation:nyPop 2.8s ease-in-out infinite}
+.ny-bar b{color:#ffd66b}
+.ny-bar button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;padding:6px 10px;opacity:.8}
+.ny-bar button:hover{opacity:1}
+.ny-bar::before,.ny-bar::after{content:"";position:absolute;top:0;bottom:0;width:120px;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,214,107,.35) 14px 16px);animation:nyShine 5s linear infinite;pointer-events:none}
+.ny-bar::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.ny-bar::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
+@keyframes nyPop{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes nyShine{from{background-position:0 0}to{background-position:32px 0}}
+.ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){.ny-bar span.t,.ny-bar::before,.ny-bar::after{animation:none}}
