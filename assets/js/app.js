@@ -203,6 +203,13 @@
     w.dataLayer = w.dataLayer || []; w.gtag = function () { w.dataLayer.push(arguments); };
     w.gtag("js", new Date()); w.gtag("config", K.ga, { anonymize_ip: true });
   }
+  if (cc && K.ga && K.cc && !cc.querySelector("[data-cc=yes]")) {
+    var lk = cc.querySelector("a"), lkh = lk ? lk.outerHTML : "";
+    var pp = cc.querySelector("p"), bb = cc.querySelector(".btns");
+    if (pp) pp.innerHTML = K.cc.t.replace(/[<>&]/g, "") + " " + lkh;
+    if (bb) bb.innerHTML = '<button class="btn btn-primary btn-sm" data-cc="yes"></button><button class="btn btn-outline btn-sm" data-cc="no"></button>';
+    if (bb) { bb.children[0].textContent = K.cc.y; bb.children[1].textContent = K.cc.n; }
+  }
   if (cc) {
     var c = store.get("kk-consent");
     if (c === "yes") loadGA(); else if (!c) cc.classList.add("show");
